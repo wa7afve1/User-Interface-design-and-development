@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль — Личный кабинет студента</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__logo">Личный кабинет студента</div>
+    <nav class="app-nav">
+      <a href="login.html">Вход</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <nav class="tabs">
+      <button class="tab-button is-active" data-target="#tab-profile">Профиль</button>
+      <button class="tab-button" data-target="#tab-grades">Оценки</button>
+      <button class="tab-button" data-target="#tab-about">О себе</button>
+    </nav>
+
+    <section id="tab-profile" class="tab-panel">
+      <div class="profile-card">
+        <div class="profile-card__avatar" aria-hidden="true">ГД</div>
+
+        <div class="profile-card__fields">
+          <h1>Профиль студента</h1>
+
+          <div class="profile-field">
+            <span class="profile-field__label">ФИО</span>
+            <span class="profile-field__value">Глинский Данила Юрьевич</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Группа</span>
+            <span class="profile-field__value">ИСТ-252т</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Курс</span>
+            <span class="profile-field__value">2</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Email</span>
+            <span class="profile-field__value">danila@gmail.com</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Телефон</span>
+            <span class="profile-field__value">+7 900 000-00-00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-grades" class="tab-panel panel-card is-hidden">
+      <h2>Оценки</h2>
+      <ul id="grades-list"></ul>
+    </section>
+
+    <section id="tab-about" class="tab-panel panel-card is-hidden">
+      <h2>О себе</h2>
+      <p>Студент 2 курса, обучаюсь в группе ИСТ-252т. Изучаю веб-разработку. Этот личный кабинет является учебным проектом курса.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 «Личный кабинет студента»</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/dom.js" defer></script>
+</body>
+</html>

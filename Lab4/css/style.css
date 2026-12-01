@@ -1,0 +1,325 @@
+/* Сброс базовых стилей */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-surface: #ffffff;
+  --color-border: #d9dee3;
+  --color-text-muted: #64748b;
+  --radius-base: 8px;
+  --spacing-unit: 8px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1f2933;
+  background-color: #f5f7fa;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__logo {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.app-nav {
+  display: flex;
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.app-nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.app-nav a:hover {
+  text-decoration: underline;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(var(--spacing-unit) * 4) calc(var(--spacing-unit) * 3);
+}
+
+.app-footer {
+  text-align: center;
+  padding: calc(var(--spacing-unit) * 3);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 1.5);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: calc(var(--spacing-unit) * 3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.login-form h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.login-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  padding: calc(var(--spacing-unit) * 1.25) calc(var(--spacing-unit) * 1.5);
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.login-form input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+.login-form .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit);
+  font-weight: 400;
+}
+
+.login-form button {
+  padding: calc(var(--spacing-unit) * 1.25);
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 3);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--spacing-unit) * 3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.profile-card__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background-color: #dbeafe;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+}
+
+.profile-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit);
+  width: 100%;
+}
+
+.profile-card__fields h1 {
+  margin: 0 0 var(--spacing-unit);
+  font-size: 1.5rem;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--spacing-unit);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-field:last-child {
+  border-bottom: none;
+}
+
+.profile-field__label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.profile-field__value {
+  font-weight: 600;
+}
+
+@media (min-width: 600px) {
+  .profile-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .profile-field {
+    flex-direction: row;
+    gap: calc(var(--spacing-unit) * 2);
+  }
+
+  .profile-field__label {
+    flex: 0 0 90px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-main {
+    max-width: 1100px;
+    padding-top: calc(var(--spacing-unit) * 8);
+  }
+
+  .profile-card {
+    max-width: 880px;
+    gap: calc(var(--spacing-unit) * 5);
+    padding: calc(var(--spacing-unit) * 5);
+  }
+
+  .profile-card__avatar {
+    width: 176px;
+    height: 176px;
+    font-size: 3.5rem;
+  }
+
+  .profile-card__fields h1 {
+    font-size: 1.85rem;
+  }
+}
+
+.login-message {
+  max-width: 420px;
+  margin: calc(var(--spacing-unit) * 2) auto 0;
+  text-align: center;
+  min-height: 1.5em;
+}
+
+.message--success {
+  color: #00A896;
+  font-weight: bold;
+}
+
+.message--error {
+  color: #D64545;
+  font-weight: bold;
+}
+
+/* ДЗ: подсветка пустого поля */
+.login-form input.input--error {
+  border-color: #D64545;
+  outline: 2px solid #D64545;
+  outline-offset: 1px;
+}
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  gap: var(--spacing-unit);
+  max-width: 720px;
+  margin: 0 auto calc(var(--spacing-unit) * 2);
+}
+
+.tab-button {
+  padding: var(--spacing-unit) calc(var(--spacing-unit) * 2);
+  font: inherit;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+}
+
+.tab-button:hover {
+  border-color: var(--color-primary);
+}
+
+.tab-button.is-active {
+  color: #fff;
+  font-weight: 600;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.tab-panel {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.panel-card {
+  padding: calc(var(--spacing-unit) * 3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.panel-card h2 {
+  margin: 0 0 calc(var(--spacing-unit) * 2);
+  font-size: 1.25rem;
+}
+
+#grades-list {
+  margin: 0;
+  padding-left: calc(var(--spacing-unit) * 3);
+}
+
+#grades-list li {
+  padding: calc(var(--spacing-unit) / 2) 0;
+}
+
+@media (min-width: 1200px) {
+  .tabs,
+  .tab-panel {
+    max-width: 880px;
+  }
+}
+
+.is-hidden {
+  display: none;
+}
