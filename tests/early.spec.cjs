@@ -1,0 +1,38 @@
+const {test, expect} = require('@playwright/test')
+const path = require('node:path')
+const {pathToFileURL} = require('node:url')
+test('Статические страницы ЛР 1–4', async ({page})=>{
+  const open=(dir,file)=>page.goto(pathToFileURL(path.resolve('..',dir,file+'.html')).href)
+  const shot=name=>page.screenshot({path:'evidence/'+name+'.png',fullPage:true})
+  await open('lab2-html-css','login')
+  await shot('02-login')
+  for(const width of [375,1280]){
+    await page.setViewportSize({width,height:900})
+    await open('lab2-html-css','profile')
+    await shot('02-profile-'+width)
+  }
+  const logs=[]
+  page.on('console',m=>logs.push(m.text()))
+  await open('lab3-javascript','login')
+  expect(logs.join(' ')).toContain('getBestSubject')
+  await open('lab4-dom-events','login')
+  const submit=()=>page.locator('button[type=submit]').click()
+  await submit()
+  await expect(page.locator('.input--error')).toHaveCount(2)
+  await shot('04-empty')
+  await page.fill('#login','ivanov')
+  await page.fill('#pwd','wrong')
+  await submit()
+  await expect(page.locator('#login-message')).toContainText('Неверный')
+  await shot('04-error')
+  await page.fill('#pwd','student123')
+  await submit()
+  await expect(page.locator('#login-message')).toContainText('Добро пожаловать')
+  await shot('04-success')
+  await open('lab4-dom-events','profile')
+  for(const id of ['profile','grades','contacts']){
+    await page.locator('[data-target="#tab-'+id+'"]').click()
+    await expect(page.locator('#tab-'+id)).toBeVisible()
+    await shot('04-'+id)
+  }
+})

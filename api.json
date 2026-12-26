@@ -1,0 +1,27 @@
+{
+  "path": "/tasks/5",
+  "before": [
+    200,
+    {
+      "id": 5,
+      "title": "Проверить работу Glinskiy",
+      "description": "",
+      "status": "todo",
+      "priority": "medium",
+      "dueDate": null,
+      "userId": null
+    }
+  ],
+  "after": [
+    200,
+    {
+      "id": 5,
+      "title": "Проверить работу Glinskiy",
+      "description": "",
+      "status": "done",
+      "priority": "medium",
+      "dueDate": null,
+      "userId": null
+    }
+  ]
+}

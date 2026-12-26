@@ -1,0 +1,48 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "login": "demo",
+      "password": "demo123",
+      "name": "Глинский Данила Юрьевич"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Сверить пятёрки за семестр",
+      "description": "Выбрать третий семестр и проверить две отличные оценки.",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-27",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "title": "Согласовать дизайн-макет",
+      "description": "Показать макеты ключевых экранов команде",
+      "status": "done",
+      "priority": "medium",
+      "dueDate": "2026-12-20",
+      "userId": 1
+    },
+    {
+      "id": 3,
+      "title": "Настроить общий репозиторий",
+      "description": "Создать репозиторий, добавить участников",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-12-27",
+      "userId": 1
+    },
+    {
+      "id": 4,
+      "title": "Описать модель данных",
+      "description": "",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-12-28",
+      "userId": 1
+    }
+  ]
+}
